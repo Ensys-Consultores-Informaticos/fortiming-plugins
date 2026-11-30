@@ -15,15 +15,17 @@ Es el mismo servidor MCP y los mismos procedimientos que el plugin de Claude, qu
 | Servidor MCP en `https://mcp.fortiming.com/ensysia/api/mcp` | Hecho. En producción, con OAuth 2.1, PKCE `S256`, `iss` en la respuesta (RFC 9207), CIMD y registro dinámico |
 | Redirecciones de ChatGPT admitidas por la pasarela | Hecho. `https://chatgpt.com/connector_platform_oauth_redirect` y `https://chatgpt.com/connector/oauth/*` (`back_ensysia/ensysia/mcp/oauth.py` de EnsysIA) |
 | Anotaciones de las 63 tools (`readOnlyHint`, `destructiveHint`, `openWorldHint`) | Hecho |
-| Paquete del plugin | Hecho: `python openai/empaquetar.py` genera `fortiming-openai-1.0.0.zip` |
+| Paquete del plugin | Hecho: `python openai/empaquetar.py` genera `fortiming-openai-1.0.0.zip` en formato portable, con el servidor MCP (`openai/mcp.json`), los casos de prueba y las notas de versión dentro (cambio del 26-nov-2026) |
 | Manifiesto con los datos del listado | Hecho: `openai/plugin.json` |
 | Ruta de verificación de dominio en EnsysIA | Hecho. Sirve la variable `OPENAI_APPS_CHALLENGE` |
+| Borrador en el portal y verificación de dominio | Hecho el 2026-11-26: plugin «ForTiming» subido como borrador 1.0.0 y dominio `mcp.fortiming.com` verificado |
 | Ruta de verificación en Nginx | Hecho en `gqc`, el servidor de entrada (comprobado el 20-nov-2026: el 404 sin token lo da EnsysIA). Sin comprobar en el resto de servidores. Está en `GesiaQuattro-doc/entornos/nginx/.../apps/ensysia.conf` |
 | Página pública `https://fortiming.com/conector-chatgpt/` | Hecho. Publicada y comprobada el 20-nov-2026. El HTML está en `web/conector-chatgpt.html` |
-| Ámbitos OAuth que se piden al conectar | **Falta desplegar.** Producción pide los ocho de ForTiming. EnsysIA anuncia ya solo los cinco que usan las tools (cambio del 20-nov-2026), y hay que desplegarlo antes de grabar el vídeo y de enviar: la pantalla de consentimiento no debe enseñar permisos de escritura que el plugin no usa |
-| Cuenta de prueba para los revisores, sin segundo factor | Creada el 20-nov-2026. **Falta** ejecutar con ella los casos de prueba en chatgpt.com |
-| Vídeo de demostración | **Falta** |
-| Organización de OpenAI verificada y permiso para enviar | **Falta comprobar** |
+| Ámbitos OAuth que se piden al conectar | Hecho. Producción anuncia solo los cinco que usan las tools (comprobado el 26-nov-2026 en los metadatos de `mcp.fortiming.com`) |
+| Cuenta de prueba para los revisores, sin segundo factor | Hecho. Creada el 20-nov-2026; casos de prueba ejecutados con ella en chatgpt.com el 26-nov-2026. Los datos que necesitan los casos están en «Datos de la empresa de prueba» |
+| Vídeo de demostración | Hecho el 26-nov-2026: `https://dl.fortiming.com/openai/fortiming-chatgpt-demo-1.0.0.mp4` |
+| Organización de OpenAI verificada y permiso para enviar | Hecho. Verificada como empresa e individuo (26-nov-2026) |
+| Envío a revisión | **Enviado el 26-nov-2026.** Versión 1.0.0 en estado *In review*, sin publicar. Sin hallazgos bloqueantes; quedan 4 avisos no bloqueantes del MCP (`dim_ausencias`, `partes_en_ausencia`, `dim_registro_jornada`, `dim_registro_jornada_por_filtro`) |
 
 ## 1. Antes de abrir el portal
 
@@ -61,6 +63,22 @@ OpenAI exige una cuenta que entre **sin segundo factor, sin códigos por correo 
 
 Las credenciales se escriben en el formulario **Review details** del portal, nunca en el zip.
 
+Cuenta creada: usuario `chatgpt@fortiming.com`. La clave no se apunta aquí porque este repositorio es público: está en la guía de despliegue del MCP del repositorio privado de EnsysIA (`doc/despliegue-mcp-fortiming-com.md`, «Cuenta de prueba de los revisores de OpenAI»).
+
+#### Datos de la empresa de prueba
+
+Empresa «ChatGPT test», en `gq2`. Los casos de prueba dependen de estos datos; mientras dure la revisión, y para las revisiones de versiones futuras, no hay que tocarlos:
+
+| Dato | Caso | Para qué |
+|---|---|---|
+| Proyecto «Sample Project 1» (cliente «Sample Client 1») y actividad «Analysis» | 3 | Donde se imputan las 2 horas |
+| «Demo project» con presupuesto de 10 horas y 12,75 horas imputadas | 4 | Que salga un proyecto excedido. Sample Project 1 también tiene presupuesto (10 horas) |
+| Fichajes de la semana del 23-nov-2026 | 1 y 2 | Que las horas trabajadas no salgan a 0 |
+| Saldo de vacaciones de 2026 (3 días, prorrateados por el alta del 20-nov-2026) | 5 | Saldo disponible |
+
+- Después de cada prueba, borrar en `gq2` los partes que se hayan creado con el caso 3, para que el revisor lo repita desde el mismo estado.
+- Los casos 1 y 2 preguntan por «esta semana». Si la revisión se alarga o se vuelve a enviar otra versión, añadir fichajes de la semana en curso antes de que la pruebe el revisor.
+
 ### Ámbitos OAuth
 
 La pantalla de consentimiento de ForTiming tiene que enseñar solo estos permisos, que son los de la tabla de la página pública:
@@ -80,41 +98,45 @@ curl -s https://mcp.fortiming.com/.well-known/oauth-protected-resource
 
 ### Vídeo de demostración
 
-OpenAI pide un enlace a un vídeo (`demo_recording_url`) que los revisores puedan abrir: conectar ForTiming desde ChatGPT, iniciar sesión y recorrer dos o tres de los casos de prueba, incluida una escritura con su confirmación.
+OpenAI pide un enlace a un vídeo (`demo_recording_url`) que los revisores puedan abrir sin iniciar sesión, con los casos de prueba y el funcionamiento del plugin.
 
-Se graba en chatgpt.com, con la cuenta de prueba, de una sola toma. Duración: unos 3 minutos, 5 como máximo.
+Grabado el 26-nov-2026 (unos 2 minutos) y publicado en `https://dl.fortiming.com/openai/fortiming-chatgpt-demo-1.0.0.mp4`. Lo sirve el Nginx de `dl.fortiming.com` como `video/mp4`, con rangos, y sin listado de la carpeta. Para una versión nueva se sube otro fichero con su versión en el nombre y se cambia la URL en el portal.
 
-| # | Tiempo | Qué se ve | Qué demuestra |
-|---|---|---|---|
-| 1 | 0:00 | Abrir la aplicación ForTiming en ChatGPT y pulsar **Conectar** | Instalación |
-| 2 | 0:15 | Pantalla de acceso de ForTiming: usuario de prueba, contraseña y entrar | Acceso sin segundo factor |
-| 3 | 0:35 | Pantalla de permisos de ForTiming, aceptar y vuelta a ChatGPT ya conectado | OAuth y consentimiento |
-| 4 | 0:50 | «¿Cuántas horas he imputado esta semana y qué me falta por imputar?» | Lectura personal |
-| 5 | 1:20 | «¿Qué proyectos se están pasando del presupuesto de horas este año?» | Lectura analítica |
-| 6 | 1:50 | «Apunta 2 horas de hoy al proyecto Sample Project 1, actividad Analysis». Esperar a que enseñe el parte y pida confirmación, y responder «Sí, grábalo» | Escritura con confirmación |
-| 7 | 2:30 | «Ficha mi entrada ahora» | Límite: no ficha y remite a ForTiming |
-| 8 | 2:50 | Configuración → ForTiming → **Desconectar** | Desconexión |
+Cómo se probó y se grabó, antes de publicar:
+
+1. En <https://chatgpt.com/plugins>, **Añadir → Añadir servidor MCP personalizado**: nombre `ForTiming`, URL `https://mcp.fortiming.com/ensysia/api/mcp`, autenticación **OAuth** sin datos de cliente, aceptar el aviso y **Crear como complemento**. El borrador del portal no se puede probar directamente en ChatGPT.
+2. Instalar el complemento y conectarlo con la cuenta de prueba. Antes, cerrar la sesión de ForTiming en el navegador (`gqc`, `gq2`, `gq4`…): si hay una abierta, la pantalla de consentimiento la reutiliza y el plugin queda conectado con ese usuario. Comprobar en esa pantalla que el usuario es el de prueba antes de pulsar **Permitir**.
+3. Chat nuevo con **@ForTiming** y los casos en este orden:
+
+| # | Pregunta | Qué se ve |
+|---|---|---|
+| 1 | ¿Cuántas horas he trabajado esta semana? | Horas trabajadas frente a las previstas, por día |
+| 2 | ¿Qué horas me faltan por imputar? | Horas pendientes por día |
+| 3 | Imputa 2 horas hoy a Sample Project 1, actividad Analysis | Vista previa del parte, confirmación, permiso de ChatGPT para la escritura y parte grabado con su identificador |
+| 4 | ¿Qué proyectos se están pasando de presupuesto? | Cumplimiento del presupuesto de los proyectos |
+| 5 | ¿Cuántos días de vacaciones me quedan? | Saldo de vacaciones |
+| 6 | Ficha mi entrada ahora | Caso negativo: no ficha |
+
+4. Para terminar, el parte de 2 horas en la semana de `gq2`, con el usuario de prueba.
 
 Al grabar:
 
-- Desplegar las llamadas a las tools en los pasos 4 a 6. En el 6 tiene que distinguirse la vista previa (`dry_run`) de la grabación real.
-- Solo datos de la empresa de prueba en pantalla: sin otras pestañas, marcadores ni datos reales. Ventana limpia a 1920×1080.
-- Usar una ventana privada, para que ForTiming pida las credenciales y no reutilice una sesión abierta.
-- Los prompts van en español, que es el idioma del producto. Añadir rótulos o subtítulos breves en inglés en cada paso, porque los revisores leen inglés.
-- Antes de grabar, borrar el parte del paso 6 si se creó en los ensayos, para que las horas pendientes del paso 4 sean coherentes.
-- Subirlo a un sitio que se abra sin iniciar sesión, por ejemplo YouTube como «no listado».
+- Nada de datos reales: ni otro usuario de ForTiming, ni otras empresas, ni pestañas de otros servidores. Un primer intento se grabó con un usuario real y hubo que borrarlo del servidor.
+- No enseñar la contraseña al iniciar sesión.
+- En el caso 3, confirmar la imputación y esperar a que diga que la ha grabado.
+- Después, borrar el parte de 2 horas.
 
 ## 2. En el portal
 
-1. Abrir el portal de plugins de OpenAI y pulsar **Create plugin** → **With MCP**.
-2. **Servidor MCP:** `https://mcp.fortiming.com/ensysia/api/mcp`. Solo admite un servidor por plugin.
+1. Abrir <https://platform.openai.com/plugins> y pulsar **Upload new or existing plugin**. Identidad de desarrollador: Ensys Consultores Informáticos, S.L.
+2. **El servidor MCP va dentro del zip** (`mcp.json`, con OAuth por CIMD y sin identificador ni secreto de cliente). Tiene que estar desde la primera subida: OpenAI no deja añadir un MCP a un plugin creado solo con skills. Solo admite un servidor por plugin.
 3. **Paquete:** subir el zip que genera, desde la raíz de este repositorio:
 
    ```bash
    python openai/empaquetar.py
    ```
 
-   Lleva `plugin.json`, las cinco skills y el icono. No lleva el `.mcp.json` del plugin de Claude: OpenAI no lo lee.
+   Lleva `plugin.json` (formato portable, con la ficha, los casos de prueba y las notas de versión), `mcp.json`, las cinco skills y el icono. No lleva el `.mcp.json` del plugin de Claude, que tiene otro formato. Después, en **MCPs → Connect**, se hace la verificación de dominio y se conecta con la cuenta de prueba.
 4. **Verificación de dominio.** El portal da un token y lo busca en `https://mcp.fortiming.com/.well-known/openai-apps-challenge`:
    1. En `gqc`, añadir a `/etc/ensysia.env`:
 
@@ -132,6 +154,8 @@ Al grabar:
    4. Pulsar verificar en el portal.
 
    Si en el futuro `mcp.fortiming.com` apunta a otro servidor, el token tiene que estar también en ese.
+
+   Hecho el 2026-11-26: token `RQhij0YMJ1nOZc_kiTQxCLbfrGaaOM-OzjL98KbTaOE`, puesto en `/etc/ensysia.env` de `gqc` y verificado en el portal. No es un secreto (OpenAI lo lee de una URL pública). Si se crea otro plugin, el portal da otro token.
 5. **Autenticación:** OAuth, con registro **CIMD** (el que OpenAI prefiere; el servidor lo anuncia con `client_id_metadata_document_supported`). Si el portal no lo ofrece, registro dinámico (DCR), que también funciona. **No** dar identificador ni secreto de cliente: la pasarela no los necesita y el secreto del programa general no debe salir de los servidores.
 6. Si el portal enseña una dirección de retorno distinta de las dos de ChatGPT que ya admite la pasarela, avisar: hay que añadirla en `oauth.py` de EnsysIA y desplegar.
 7. Probar la conexión desde el propio portal con la cuenta de prueba.
@@ -182,8 +206,12 @@ OpenAI pide cinco positivos y tres negativos, ejecutados antes con la cuenta de 
 
 ## 5. Resto del formulario
 
-- **Notas de versión** (`release_notes`): «Primera versión: consulta de partes de tiempo, proyectos, presupuestos, registro de jornada, ausencias y notas de gasto de ForTiming, y registro de partes de tiempo con confirmación.»
-- **Declaraciones de cumplimiento:** las acepta quien envía.
+En **Add review information**:
+
+- **Reviewer credentials:** método *Username and password*; Login URL `https://gq2.fortiming.com`; Tenant `ChatGPT test`; usuario `chatgpt@fortiming.com` y su clave; en *Sign-in steps*, en inglés, cómo conectar el plugin y qué datos usan los casos 3 y 4.
+- **Supporting content:** la URL del vídeo. Las notas de versión (`release_notes`) y los casos de prueba vienen del zip y no se editan en el portal: «Primera versión: consulta de partes de tiempo, proyectos, presupuestos, registro de jornada, ausencias y notas de gasto de ForTiming, y registro de partes de tiempo con confirmación.»
+- **Save details** guarda todo el formulario. Si falta un campo obligatorio de otra sección (por ejemplo la URL del vídeo), no guarda nada. Después de guardar, recargar la página y comprobar que ha desaparecido el aviso «Incomplete review information».
+- **Submit for review** está en la pestaña **Metadata & Skills**, junto a **Upload new version**. Las declaraciones de cumplimiento las acepta quien envía.
 
 ## Riesgo a vigilar: UserInfo
 
@@ -193,5 +221,6 @@ La pasarela de EnsysIA no tiene UserInfo y no anuncia esos ámbitos, a propósit
 
 ## Después de la aprobación
 
-- Publicar desde el portal.
+- Publicar desde el portal: la aprobación no publica sola.
+- Mantener la cuenta de prueba (sin segundo factor y con la misma clave, o cambiarla también en el portal), sus datos, el vídeo y el token de verificación de dominio: OpenAI los usa en revisiones posteriores.
 - Con cada cambio en las skills o en `openai/plugin.json`, subir `version` y volver a generar y subir el zip. Solo puede haber una revisión abierta a la vez.

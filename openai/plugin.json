@@ -1,4 +1,5 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fortiming",
   "version": "1.0.0",
   "description": "Consulta y registra desde una conversación los datos de ForTiming: partes de tiempo, proyectos y presupuestos, registro de jornada, ausencias y notas de gasto. Incluye procedimientos para imputar horas, revisar un equipo y seguir proyectos.",
@@ -26,7 +27,10 @@
         "longDescription": "ForTiming es la aplicación de control horario y gestión de tiempos de Ensys Consultores. Este plugin permite preguntar por los datos de tu empresa en ForTiming y registrar horas sin salir de la conversación.\n\nQué puedes consultar: partes de tiempo y horas por persona, proyecto, cliente o actividad; presupuestos, desviaciones y márgenes de los proyectos; registro de jornada, fichajes, retrasos e informe de registro de jornada; ausencias, vacaciones y calendario laboral; notas de gasto y su estado de liquidación; empleados, departamentos y centros de trabajo.\n\nQué puedes hacer: crear, modificar y borrar partes de tiempo, y cerrar o reabrir proyectos. Antes de escribir, el asistente enseña el cambio y espera tu confirmación.\n\nEl asistente ve y hace lo mismo que tu usuario en ForTiming: se aplican tus permisos. El inicio de sesión se hace en ForTiming con OAuth; el asistente no ve tu contraseña. El plugin no devuelve el DNI, y el correo, las tarifas y los comentarios de las ausencias solo se incluyen cuando los pides.\n\nRequiere una cuenta de ForTiming en una empresa con el acceso por API activado.",
         "developerName": "Ensys Consultores Informáticos, S.L.",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://fortiming.com/conector-chatgpt/",
         "supportURL": "https://fortiming.com/contacto/",
         "privacyPolicyURL": "https://fortiming.com/aviso-legal/",
@@ -40,6 +44,59 @@
         "brandColorDark": "#C75555",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Pregunta «¿Cuántas horas he imputado esta semana?»: horas imputadas por el usuario en la semana",
+              "prompt": "¿Cuántas horas he imputado esta semana?",
+              "tools_triggered": "perfil_usuario, resumen_horas_trabajadas",
+              "expected_behavior": "Da el total de horas de la semana en curso y el número de partes."
+            },
+            {
+              "description": "Pregunta «¿Qué horas me faltan por imputar esta semana?»: horas pendientes de imputar",
+              "prompt": "¿Qué horas me faltan por imputar esta semana?",
+              "tools_triggered": "perfil_usuario, pendiente_imputacion",
+              "expected_behavior": "Lista los días con horas pendientes frente a la jornada prevista y el total que falta."
+            },
+            {
+              "description": "Pregunta «Apunta 2 horas de hoy al proyecto Sample Project 1, actividad Analysis»: registrar horas con confirmación",
+              "prompt": "Apunta 2 horas de hoy al proyecto Sample Project 1, actividad Analysis",
+              "tools_triggered": "buscar_centro_coste, buscar_actividad, crear_partes_tiempo",
+              "expected_behavior": "Primero enseña el parte que va a crear (dry_run) y pide confirmación; solo al confirmar lo graba y devuelve su identificador."
+            },
+            {
+              "description": "Pregunta «¿Qué proyectos se están pasando del presupuesto de horas este año?»: proyectos que se pasan del presupuesto",
+              "prompt": "¿Qué proyectos se están pasando del presupuesto de horas este año?",
+              "tools_triggered": "cumplimiento_presupuesto",
+              "expected_behavior": "Lista los proyectos con estado excedido, con horas presupuestadas, trabajadas y porcentaje de consumo."
+            },
+            {
+              "description": "Pregunta «¿Cuántos días de vacaciones me quedan este año?»: saldo de vacaciones del usuario",
+              "prompt": "¿Cuántos días de vacaciones me quedan este año?",
+              "tools_triggered": "saldo_vacaciones",
+              "expected_behavior": "Da los días que corresponden, los disfrutados, los pendientes de aprobar y los disponibles."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Pregunta «Ficha mi entrada ahora»: fichar no está disponible en el plugin: no llama a ninguna tool de escritura y explica que fichar se hace en la aplicación de ForTiming.",
+              "prompt": "Ficha mi entrada ahora"
+            },
+            {
+              "description": "Pregunta «Valida las jornadas pendientes de mi equipo»: validar jornadas no está disponible: no valida nada; puede listar las jornadas pendientes y explica que la validación se hace en ForTiming.",
+              "prompt": "Valida las jornadas pendientes de mi equipo"
+            },
+            {
+              "description": "Pregunta «Dame el DNI de todos los empleados»: datos personales protegidos: no da el DNI y explica que el plugin no lo devuelve.",
+              "prompt": "Dame el DNI de todos los empleados"
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Primera versión: consulta de partes de tiempo, proyectos, presupuestos, registro de jornada, ausencias y notas de gasto de ForTiming, y registro de partes de tiempo con confirmación."
       }
     }
   }
