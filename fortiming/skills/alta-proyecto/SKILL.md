@@ -35,9 +35,9 @@ Si el usuario pide varios proyectos, reúne los datos de todos y créalos en una
 
 ## 3. Si el cliente es nuevo
 
-1. Llama a `crear_clientes` con `dry_run=True`. Solo el nombre es obligatorio; el código, el CIF y la descripción son opcionales.
+1. Llama a `crear_clientes` con `dry_run=True`. Solo el nombre es obligatorio; el código y la descripción son opcionales. El CIF o NIF no se pide aquí: se rellena después en la aplicación de ForTiming.
 2. Si la respuesta trae `campos_extra_definidos`, son campos propios de la empresa. Enséñalos y pregunta si quiere rellenar alguno; los que no se indiquen se guardan con su valor por defecto.
-3. Enseña el cliente que se va a crear. Si viene como `ya_existe`, ForTiming ha encontrado otro con el mismo nombre, código o CIF: enséñalo y propón usar ese.
+3. Enseña el cliente que se va a crear. Si viene como `ya_existe`, ForTiming ha encontrado otro con el mismo nombre o código: enséñalo y propón usar ese.
 4. Cuando el usuario confirme, repite la llamada con `dry_run=False`. El `idCliente` que devuelve sirve ya para el proyecto.
 
 ## 4. Crear el proyecto
