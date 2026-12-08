@@ -9,13 +9,14 @@ Un parte de tiempo son las horas que una persona imputa un día a un centro de c
 
 ## 1. Reunir los datos
 
-Cada parte necesita persona, fecha, centro de coste, actividad y duración.
+Cada parte necesita persona, fecha, centro de coste, actividad y duración y, si la empresa usa etiquetas, una etiqueta.
 
 - **Persona.** Por defecto, el usuario. Para imputar por otra persona, localízala con `buscar_personal`; ForTiming solo lo permite a quien tiene permisos de gestión.
 - **Fecha.** Convierte «hoy», «ayer» o «el lunes» a `YYYY-MM-DD`.
-- **Centro de coste.** `buscar_centro_coste` con el nombre o, si el usuario da códigos, con todos ellos en `codigos`.
+- **Centro de coste.** `buscar_centro_coste` con el nombre o, si el usuario da códigos, con todos ellos en `codigos`. Solo se puede imputar en los centros de cuyo equipo forma parte la persona.
 - **Actividad.** `buscar_actividad` con el nombre.
 - **Duración.** En minutos: 1 h son 60 y 1,5 h son 90.
+- **Etiqueta.** Solo si la empresa usa etiquetas (`usarEtiquetas` en `empresa_usuario`): entonces es obligatoria en cada parte. Cada empresa le da su nombre, por ejemplo «BU» o unidad de negocio. Si el usuario no la ha dicho, pregúntala y obtén su `id_etiqueta` con `buscar_etiqueta`.
 
 Si una búsqueda devuelve varias coincidencias, enseña las opciones y pregunta. No elijas una por tu cuenta ni inventes un identificador.
 
@@ -47,7 +48,7 @@ Solo cuando el usuario confirme expresamente, repite la misma llamada con `dry_r
 
 ## 5. Corregir o deshacer
 
-- **Cambiar un parte.** `modificar_parte_tiempo` con su `id_parte_tiempo` y solo los campos que cambian. Las duraciones son el valor final, no un incremento: para sumar 1 h a un parte de 2 h, pasa `duracion_minutos=180`.
+- **Cambiar un parte.** `modificar_parte_tiempo` con su `id_parte_tiempo` y solo los campos que cambian. Las duraciones son el valor final, no un incremento: para sumar 1 h a un parte de 2 h, pasa `duracion_minutos=180`. Si la empresa usa etiquetas y el parte no tiene, ForTiming exige ponerle una (`id_etiqueta`) para modificarlo.
 - **Borrar partes.** `borrar_partes_tiempo` con sus `ids_parte_tiempo`. Sirve para deshacer partes recién creados.
 
 Las dos funcionan igual que la creación: primero con `dry_run=True`, se enseña el cambio y se repite con `dry_run=False` cuando el usuario lo confirme.
@@ -55,4 +56,5 @@ Las dos funcionan igual que la creación: primero con `dry_run=True`, se enseña
 ## Límites
 
 - Como máximo, 100 partes por llamada.
+- Si ForTiming rechaza un parte porque la persona no está en el equipo del centro de coste, dilo. Quien tenga permisos puede añadirla con `asignar_personal_centro_coste`, que también se comprueba primero con `dry_run=True` y se confirma antes de grabar.
 - El registro de jornada (fichajes) no se puede modificar desde aquí: se ficha y se valida en la aplicación de ForTiming.

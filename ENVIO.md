@@ -26,7 +26,7 @@ Quién puede enviar: una cuenta de pago de claude.ai. En un plan Team o Enterpri
 
 ### 2. Tools
 
-Se cargan solas del servidor: 58 de lectura y 5 de escritura. No debe marcar ninguna como falta de título o de anotación.
+Se cargan solas del servidor: 62 de lectura y 9 de escritura desde el 7-dic-2026 (en el envío del 18-nov eran 58 y 5). No debe marcar ninguna como falta de título o de anotación.
 
 ### 3. Listing
 
@@ -45,18 +45,18 @@ Descripción (máx. 2.000 caracteres):
 
 > ForTiming es la aplicación de control horario y gestión de tiempos de Ensys Consultores. Este conector permite preguntar a Claude por los datos de tu empresa en ForTiming y registrar horas sin salir de la conversación.
 >
-> Qué puedes consultar: partes de tiempo y horas por persona, proyecto, cliente o actividad; presupuestos, desviaciones y márgenes de los proyectos; registro de jornada, fichajes, retrasos e informe de registro de jornada; ausencias, vacaciones y calendario laboral; notas de gasto y su estado de liquidación; empleados, departamentos y centros de trabajo.
+> Qué puedes consultar: partes de tiempo y horas por persona, proyecto, cliente, actividad o etiqueta; presupuestos, desviaciones y márgenes de los proyectos; registro de jornada, fichajes, retrasos e informe de registro de jornada; ausencias, vacaciones y calendario laboral; notas de gasto y su estado de liquidación; empleados, departamentos, centros de trabajo y personas sin actividad.
 >
-> Qué puedes hacer: crear, modificar y borrar partes de tiempo, y cerrar o reabrir proyectos. Antes de escribir, Claude enseña el cambio y espera tu confirmación.
+> Qué puedes hacer: crear, modificar y borrar partes de tiempo; dar de alta clientes y proyectos, y añadir o quitar personas de su equipo; y cerrar o reabrir proyectos. Antes de escribir, Claude enseña el cambio y espera tu confirmación.
 >
 > Claude ve y hace lo mismo que tu usuario en ForTiming: se aplican tus permisos. El inicio de sesión se hace en ForTiming con OAuth; Claude no ve tu contraseña. El conector no devuelve el DNI, y el correo, las tarifas y los comentarios de las ausencias solo se incluyen cuando los pides.
 >
-> Requiere una cuenta de ForTiming en una empresa con el acceso por API activado.
+> Requiere un usuario de ForTiming con el módulo API asignado. Lo asigna el administrador de ForTiming de tu empresa.
 
 Versión en inglés, por si el portal o los revisores la piden:
 
 - *One-liner:* Query and log your ForTiming time entries, projects, budgets, attendance records, absences and expense reports from Claude.
-- *Description:* ForTiming is the time-tracking and workforce management application by Ensys Consultores. This connector lets you ask Claude about your company's ForTiming data and log time without leaving the conversation. Read: time entries and hours by person, project, client or activity; project budgets, variances and margins; attendance records, clock-ins, late arrivals and the statutory working-time report; absences, holidays and work calendar; expense reports; employees, departments and work centres. Write: create, edit and delete time entries, and close or reopen projects; Claude always shows the change and waits for confirmation first. Claude acts with the signed-in user's own ForTiming permissions. Sign-in uses OAuth on ForTiming; Claude never sees the password. National ID numbers are never returned, and email, hourly rates and absence comments are only included on request. Requires a ForTiming account in a company with API access enabled.
+- *Description:* ForTiming is the time-tracking and workforce management application by Ensys Consultores. This connector lets you ask Claude about your company's ForTiming data and log time without leaving the conversation. Read: time entries and hours by person, project, client, activity or tag; project budgets, variances and margins; attendance records, clock-ins, late arrivals and the statutory working-time report; absences, holidays and work calendar; expense reports; employees, departments, work centres and inactive people. Write: create, edit and delete time entries; create clients and projects, and add or remove people from a project team; and close or reopen projects; Claude always shows the change and waits for confirmation first. Claude acts with the signed-in user's own ForTiming permissions. Sign-in uses OAuth on ForTiming; Claude never sees the password. National ID numbers are never returned, and email, hourly rates and absence comments are only included on request. Requires a ForTiming user with the API module assigned by the company's ForTiming administrator.
 
 ### 4. Use cases
 
@@ -68,7 +68,7 @@ Casos de uso principales:
 4. Registro de jornada: horas fichadas frente a previstas, retrasos e informe de registro de jornada de un periodo.
 5. Control de presupuestos y gastos: proyectos excedidos, proyectos sin actividad y notas de gasto pendientes de liquidar.
 
-Qué necesita el usuario antes de conectar: **(tú, confirmar)** una cuenta de usuario de ForTiming en una empresa con el acceso por API activado. No hay que registrar ninguna aplicación ni configurar claves.
+Qué necesita el usuario antes de conectar: un usuario de ForTiming con el módulo API asignado, que asigna el administrador de ForTiming de su empresa (`OAuthAuthorization.java` de GesiaQuattro lo comprueba al conectar). No hay que registrar ninguna aplicación ni configurar claves: el conector usa el programa general de ForTiming.
 
 Lee o escribe: las dos cosas.
 

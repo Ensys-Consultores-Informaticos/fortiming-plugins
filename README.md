@@ -27,6 +27,7 @@ Quien instala el plugin recibe solo la carpeta `fortiming/`. Lo que es del repos
 | `revision-equipo` | Repaso del equipo de un responsable |
 | `seguimiento-presupuestos` | Cartera de proyectos con presupuesto y cierre de proyectos |
 | `registro-jornada` | Fichajes, retrasos e informe de registro de jornada |
+| `alta-proyecto` | Alta de clientes y proyectos, y cambios en el equipo de un proyecto |
 
 Los procedimientos solo dicen en qué orden usar las tools del conector y cómo presentar el resultado. Los nombres de las tools y de sus parámetros salen del servidor MCP, en el repositorio EnsysIA (`back_ensysia/ensysia/mcp/tools/fortiming/`): si allí cambia un nombre, hay que cambiarlo aquí.
 

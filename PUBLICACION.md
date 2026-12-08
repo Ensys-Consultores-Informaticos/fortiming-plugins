@@ -9,10 +9,10 @@ Pasos para enviar el plugin a los directorios de Claude y de ChatGPT, y lo que f
 | `mcp.fortiming.com` no existe todavía en DNS. Es la URL que declara `fortiming/.mcp.json` | Guía `doc/despliegue-mcp-fortiming-com.md` del repositorio EnsysIA |
 | Este repositorio está solo en local, sin commit ni remoto | Crear el repositorio en GitHub, en la organización de Ensys, y subirlo |
 | Licencia. El manifiesto dice `"license": "Propietario"`, como el plugin de Gesia | Decidir si vale así o si hace falta un fichero `LICENSE` con el texto |
-| Requisitos de la ficha: el README dice que la empresa necesita «el acceso por API activado» | Confirmar qué necesita exactamente una empresa para conectar |
+| Requisitos de la ficha | Resuelto el 8-dic-2026: cada usuario necesita el módulo API asignado. No hay que registrar ninguna aplicación |
 | Documentación pública del conector y política de privacidad | Web de ForTiming |
 | Cuenta de prueba con datos para los revisores | Entorno de pruebas |
-| Probar los cinco procedimientos con datos reales | Claude Code y claude.ai, con el plugin cargado |
+| Probar los seis procedimientos con datos reales | Claude Code y claude.ai, con el plugin cargado |
 
 ## Directorio de Claude
 

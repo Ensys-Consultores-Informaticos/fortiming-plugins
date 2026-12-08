@@ -1,8 +1,8 @@
 {
   "name": "fortiming",
   "displayName": "ForTiming",
-  "version": "1.0.0",
-  "description": "Consulta y registra desde una conversación los datos de ForTiming: partes de tiempo, proyectos y presupuestos, registro de jornada, ausencias y notas de gasto. Incluye el conector de ForTiming y procedimientos para imputar horas, revisar un equipo y seguir proyectos.",
+  "version": "1.1.0",
+  "description": "Consulta y registra desde una conversación los datos de ForTiming: partes de tiempo, proyectos y presupuestos, registro de jornada, ausencias y notas de gasto, y da de alta clientes y proyectos con su equipo. Incluye el conector de ForTiming y procedimientos para imputar horas, revisar un equipo, seguir proyectos y darlos de alta.",
   "author": {
     "name": "Ensys Consultores Informáticos, S.L.",
     "url": "https://fortiming.com"

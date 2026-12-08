@@ -219,6 +219,30 @@ La guía de envío de plugins de Claude dice, entre los requisitos de OAuth, que
 
 La pasarela de EnsysIA no tiene UserInfo y no anuncia esos ámbitos, a propósito: ChatGPT pide por defecto los ámbitos OpenID que el servidor anuncie, y anunciarlos sin implementarlos rompería el inicio de sesión. Si el portal o los revisores lo exigen, es desarrollo nuevo en EnsysIA (y probablemente en ForTiming, para dar el correo verificado del usuario), no un ajuste de configuración.
 
+## Versión 1.1.0
+
+Preparada el 8-dic-2026 en `openai/plugin.json` y en `fortiming/skills/`, para las 8 tools que se desplegaron el 7-dic-2026:
+
+- **Ficha.** `description` y `longDescription` dicen que también da de alta clientes y proyectos con su equipo y que consulta horas por etiqueta y personas sin actividad. El requisito pasa a ser el módulo API asignado al usuario, que es lo que comprueba ForTiming al conectar.
+- **Skills.**
+  - `imputar-horas` pide la etiqueta cuando la empresa usa etiquetas y explica qué hacer si la persona no está en el equipo del centro.
+  - `informe-proyecto` añade las horas por etiqueta.
+  - `revision-equipo` añade a las personas sin actividad.
+  - `alta-proyecto` es nueva: alta de clientes y proyectos con su equipo, y añadir o quitar personas del equipo de un proyecto.
+- **Notas de versión.** Van en el zip, en `publication.release_notes`.
+- **Sin cambios.** Los casos de prueba, el vídeo, la cuenta de prueba y los ámbitos OAuth.
+
+Cuándo subirla: **después de la decisión sobre la 1.0.0.** Si se aprueba, primero se publica la 1.0.0 y después se sube la 1.1.0. Subirla antes obliga a cancelar la revisión en curso. Las tools nuevas no necesitan esta versión: llegan con el escaneo del servidor.
+
+Pasos:
+
+1. En la pestaña **MCPs**, **Rescan** con la cuenta de prueba, para que el escaneo vea las 71 tools.
+2. `python openai/empaquetar.py` genera `fortiming-openai-1.1.0.zip`.
+3. **Upload new version** con ese zip y, en **Review details**, comprobar que siguen las credenciales y la URL del vídeo.
+4. **Submit for review** y, cuando se apruebe, publicar.
+
+Antes de enviar, comprobar si la empresa de prueba usa etiquetas. Si las usa, en el caso 3 el asistente preguntará la etiqueta antes de enseñar el parte. Sigue cumpliendo el caso, pero conviene que la etiqueta exista y que el vídeo no contradiga lo que verán los revisores.
+
 ## Después de la aprobación
 
 - Publicar desde el portal: la aprobación no publica sola.

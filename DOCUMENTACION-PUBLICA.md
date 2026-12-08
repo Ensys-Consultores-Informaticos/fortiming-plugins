@@ -6,12 +6,12 @@ Borrador de la página pública de documentación del conector, para publicarla 
 
 ## Qué es
 
-El conector de ForTiming permite usar tus datos de ForTiming desde una conversación con Claude: consultar horas, proyectos, presupuestos, registro de jornada, ausencias y notas de gasto, y registrar partes de tiempo.
+El conector de ForTiming permite usar tus datos de ForTiming desde una conversación con Claude: consultar horas, proyectos, presupuestos, registro de jornada, ausencias y notas de gasto, registrar partes de tiempo y dar de alta proyectos.
 
 ## Requisitos
 
 - Una cuenta de usuario de ForTiming.
-- Que tu empresa tenga activado el acceso por API. **(confirmar qué necesita exactamente una empresa)**
+- Que tu usuario tenga asignado el módulo API de ForTiming. Lo asigna el administrador de ForTiming de tu empresa.
 - Una cuenta de Claude en un plan que admita conectores.
 
 No hay que instalar nada, registrar ninguna aplicación ni configurar claves.
@@ -36,16 +36,18 @@ Claude ve y hace lo mismo que tu usuario en ForTiming: se aplican tus permisos.
 
 **Consultar**
 
-- Partes de tiempo y horas por persona, proyecto, cliente o actividad.
+- Partes de tiempo y horas por persona, proyecto, cliente, actividad o etiqueta.
 - Presupuestos, desviaciones y márgenes de los proyectos.
 - Registro de jornada: fichajes, retrasos e informe de registro de jornada.
 - Ausencias, vacaciones y calendario laboral.
 - Notas de gasto y su estado de liquidación.
-- Empleados, departamentos y centros de trabajo.
+- Empleados, departamentos y centros de trabajo, y quién lleva tiempo sin fichar ni imputar.
 
 **Escribir**
 
 - Crear, modificar y borrar partes de tiempo.
+- Dar de alta clientes y proyectos.
+- Añadir o quitar personas del equipo de un proyecto.
 - Cerrar y reabrir proyectos.
 
 Antes de escribir, Claude enseña el cambio y espera tu confirmación.

@@ -1,6 +1,6 @@
 ---
 name: revision-equipo
-description: Repasa el estado del equipo de un responsable en ForTiming con las horas sin imputar, las jornadas pendientes de validar, los fichajes abiertos, las ausencias y las vacaciones. Úsalo cuando el usuario pida un repaso de su equipo o de un departamento, pregunte quién no ha rellenado los partes, quién está ausente o qué tiene pendiente de aprobar.
+description: Repasa el estado del equipo de un responsable en ForTiming con las horas sin imputar, las jornadas pendientes de validar, los fichajes abiertos, las ausencias y las vacaciones. Úsalo cuando el usuario pida un repaso de su equipo o de un departamento, pregunte quién no ha rellenado los partes, quién lleva tiempo sin fichar ni imputar, quién está ausente o qué tiene pendiente de aprobar.
 ---
 
 # Revisión del equipo
@@ -24,6 +24,7 @@ Si el usuario no supervisa a nadie, su equipo es su departamento. Alguna consult
 | Quién está ausente hoy | `dim_ausencias` | `mi_equipo=True`, `vigentes_a` con la fecha de hoy |
 | Ausencias pendientes de aprobar | `dim_ausencias` | `mi_equipo=True`, `estado="SOLICITADO"`, sin fechas |
 | Saldo de vacaciones, solo si lo pide | `saldo_vacaciones` | `mi_equipo=True` |
+| Quién no ha fichado ni imputado nada, solo si lo pide | `personas_inactivas` | `mi_equipo=True`, rango de fechas |
 
 Para un departamento, cambia `mi_equipo=True` por el filtro de departamento de cada tool.
 
@@ -35,6 +36,7 @@ Un apartado por cada revisión, con los nombres de las personas y el dato que im
 2. **Jornadas por validar.** Quién y qué días.
 3. **Fichajes abiertos.** Quién y qué día.
 4. **Ausencias.** Quién está ausente hoy, y qué solicitudes esperan aprobación.
+5. **Sin actividad**, si se ha pedido. Quién no ha fichado ni imputado en el periodo. Antes de dar a alguien por inactivo, mira sus días de ausencia (`diasConAusencia`) y su fecha de alta.
 
 Si un apartado no tiene nada, dilo en una línea («Sin fichajes abiertos») en lugar de omitirlo: el responsable necesita saber que se ha mirado.
 

@@ -26,6 +26,7 @@ Usa el mismo rango y el mismo `id_centro_coste` (o `id_cliente`) en todas las ll
 |---|---|---|
 | Horas por persona | `horas_por_persona` | |
 | Horas por actividad | `horas_por_actividad` | |
+| Horas por etiqueta, solo si la empresa usa etiquetas | `horas_por_etiqueta` | |
 | Evolución mensual | `horas_por_centro_coste` | `granularidad="mes"` |
 | Consumo del presupuesto | `cumplimiento_presupuesto` | |
 | Margen | `margen_presupuesto` | |
@@ -41,7 +42,7 @@ Con este orden, y omitiendo los apartados sin datos:
 
 1. **Cabecera.** Proyecto, cliente y periodo analizado.
 2. **Horas.** Total y las personas con más horas.
-3. **Actividades.** Reparto de las horas por actividad.
+3. **Actividades.** Reparto de las horas por actividad y, si la empresa usa etiquetas, por etiqueta.
 4. **Evolución.** Horas por mes y si la tendencia sube o baja.
 5. **Presupuesto.** Horas presupuestadas, consumidas y restantes, con el porcentaje de consumo.
 6. **Margen.** Margen inicial, operativo y final.
