@@ -14,7 +14,7 @@ Es el mismo servidor MCP y los mismos procedimientos que el plugin de Claude, qu
 |---|---|
 | Servidor MCP en `https://mcp.fortiming.com/ensysia/api/mcp` | Hecho. En producción, con OAuth 2.1, PKCE `S256`, `iss` en la respuesta (RFC 9207), CIMD y registro dinámico |
 | Redirecciones de ChatGPT admitidas por la pasarela | Hecho. `https://chatgpt.com/connector_platform_oauth_redirect` y `https://chatgpt.com/connector/oauth/*` (`back_ensysia/ensysia/mcp/oauth.py` de EnsysIA) |
-| Anotaciones de las 63 tools (`readOnlyHint`, `destructiveHint`, `openWorldHint`) | Hecho |
+| Anotaciones de las tools (`readOnlyHint`, `destructiveHint`, `openWorldHint`) | Hecho. Las 63 del envío y las 8 que se desplegaron el 7-dic-2026 (71 en total) |
 | Paquete del plugin | Hecho: `python openai/empaquetar.py` genera `fortiming-openai-1.0.0.zip` en formato portable, con el servidor MCP (`openai/mcp.json`), los casos de prueba y las notas de versión dentro (cambio del 26-nov-2026) |
 | Manifiesto con los datos del listado | Hecho: `openai/plugin.json` |
 | Ruta de verificación de dominio en EnsysIA | Hecho. Sirve la variable `OPENAI_APPS_CHALLENGE` |
@@ -25,7 +25,7 @@ Es el mismo servidor MCP y los mismos procedimientos que el plugin de Claude, qu
 | Cuenta de prueba para los revisores, sin segundo factor | Hecho. Creada el 20-nov-2026; casos de prueba ejecutados con ella en chatgpt.com el 26-nov-2026. Los datos que necesitan los casos están en «Datos de la empresa de prueba» |
 | Vídeo de demostración | Hecho el 26-nov-2026: `https://dl.fortiming.com/openai/fortiming-chatgpt-demo-1.0.0.mp4` |
 | Organización de OpenAI verificada y permiso para enviar | Hecho. Verificada como empresa e individuo (26-nov-2026) |
-| Envío a revisión | **Enviado el 26-nov-2026.** Versión 1.0.0 en estado *In review*, sin publicar. Sin hallazgos bloqueantes; quedan 4 avisos no bloqueantes del MCP (`dim_ausencias`, `partes_en_ausencia`, `dim_registro_jornada`, `dim_registro_jornada_por_filtro`) |
+| Envío a revisión | **Enviado el 26-nov-2026.** Versión 1.0.0 en estado *In review*, sin publicar; fin estimado el 13-dic-2026. Desde el 7-dic tiene un hallazgo bloqueante, *Complete MCP setup*, que sigue después del **Rescan** del 8-dic (ver «Versión 1.1.0»). Los 4 avisos no bloqueantes del envío (`dim_ausencias`, `partes_en_ausencia`, `dim_registro_jornada`, `dim_registro_jornada_por_filtro`) ya no aparecen desde el 8-dic |
 
 ## 1. Antes de abrir el portal
 
@@ -234,14 +234,19 @@ Preparada el 8-dic-2026 en `openai/plugin.json` y en `fortiming/skills/`, para l
 
 Cuándo subirla: **después de la decisión sobre la 1.0.0.** Si se aprueba, primero se publica la 1.0.0 y después se sube la 1.1.0. Subirla antes obliga a cancelar la revisión en curso. Las tools nuevas no necesitan esta versión: llegan con el escaneo del servidor.
 
+Rescan del 8-dic-2026, con la 1.0.0 todavía en revisión: el escaneo ve las 71 tools y revisa sin hallazgos las 8 nuevas y las 21 que no han cambiado desde el envío. Las otras 42, con la descripción o el esquema cambiados, quedan *Not scanned* y el portal sigue mostrando su definición del 26-nov. El hallazgo *Complete MCP setup* no desaparece. Hipótesis, sin confirmar: mientras haya una versión en revisión, OpenAI conserva la definición enviada de las tools que ya existían. Detalle en la guía de administración del MCP de EnsysIA (`doc/administracion-mcp-fortiming.md`, «Rescan del 8-dic-2026»).
+
 Pasos:
 
-1. En la pestaña **MCPs**, **Rescan** con la cuenta de prueba, para que el escaneo vea las 71 tools.
+1. En la pestaña **MCPs**, **Rescan** con la cuenta de prueba, una vez decidida la 1.0.0. Comprobar que ya no quedan tools en *Not scanned* y que ha desaparecido *Complete MCP setup*. Si siguen, preguntar a OpenAI antes de enviar la 1.1.0.
 2. `python openai/empaquetar.py` genera `fortiming-openai-1.1.0.zip`.
 3. **Upload new version** con ese zip y, en **Review details**, comprobar que siguen las credenciales y la URL del vídeo.
 4. **Submit for review** y, cuando se apruebe, publicar.
 
-Antes de enviar, comprobar si la empresa de prueba usa etiquetas. Si las usa, en el caso 3 el asistente preguntará la etiqueta antes de enseñar el parte. Sigue cumpliendo el caso, pero conviene que la etiqueta exista y que el vídeo no contradiga lo que verán los revisores.
+Antes de enviar, comprobar en la empresa de prueba lo que necesita el caso 3, porque la descripción de `crear_partes_tiempo` cambió con el despliegue del 7-dic:
+
+- **Equipo del proyecto.** ForTiming solo admite partes de quien está en el equipo del centro de coste. `chatgpt@fortiming.com` tiene que estar en el equipo de «Sample Project 1»; si no, el caso falla al grabar.
+- **Etiquetas.** Si la empresa usa etiquetas (`usarEtiquetas`), la etiqueta es obligatoria y el asistente la preguntará antes de enseñar el parte. Sigue cumpliendo el caso, pero conviene que la etiqueta exista y que el vídeo no contradiga lo que verán los revisores.
 
 ## Después de la aprobación
 
