@@ -71,13 +71,17 @@ Empresa «ChatGPT test», en `gq2`. Los casos de prueba dependen de estos datos;
 
 | Dato | Caso | Para qué |
 |---|---|---|
-| Proyecto «Sample Project 1» (cliente «Sample Client 1») y actividad «Analysis» | 3 | Donde se imputan las 2 horas |
-| «Demo project» con presupuesto de 10 horas y 12,75 horas imputadas | 4 | Que salga un proyecto excedido. Sample Project 1 también tiene presupuesto (10 horas) |
-| Fichajes de la semana del 23-nov-2026 | 1 y 2 | Que las horas trabajadas no salgan a 0 |
-| Saldo de vacaciones de 2026 (3 días, prorrateados por el alta del 20-nov-2026) | 5 | Saldo disponible |
+| Proyecto «Sample Project 1» (cliente «Sample Client 1») y actividad «Analysis», sin partes. `chatgpt@fortiming.com` está en el equipo de los cuatro proyectos | 3 | Donde se imputan las 2 horas. ForTiming solo admite partes de quien está en el equipo del proyecto |
+| La empresa no usa etiquetas (`usarEtiquetas = false`) y no tiene ninguna | 3 | Que el asistente no pida etiqueta antes de enseñar el parte |
+| «Demo project» con presupuesto de 10 horas y 17,75 horas imputadas (12,75 del 16 al 19-nov y 5 del 7-dic) | 4 | Que salga un proyecto excedido. Sample Project 1 también tiene presupuesto (10 horas) |
+| Fichajes de 9:00 a 14:00 y de 15:00 a 18:00 del 7 y el 8-dic-2026, y partes de 8 horas el 7-dic (Demo project e Internal Management) y de 4 horas el 8-dic (Internal Management). Antes, fichajes de la semana del 23-nov-2026 | 1 y 2 | Que las horas trabajadas no salgan a 0 y que el 8-dic queden 4 horas pendientes de imputar |
+| Saldo de vacaciones de 2026 (22 días laborables, prorrateados por el alta del 20-nov-2026: unos 3) y sin ausencias | 5 | Saldo disponible |
+
+Comprobado el 8-dic-2026 con la sesión de `chatgpt@fortiming.com` en `gq2`. Las jornadas del 7 y el 8-dic quedaron sin validar y marcadas como corregidas, porque los fichajes se registraron a mano después.
 
 - Después de cada prueba, borrar en `gq2` los partes que se hayan creado con el caso 3, para que el revisor lo repita desde el mismo estado.
-- Los casos 1 y 2 preguntan por «esta semana». Si la revisión se alarga o se vuelve a enviar otra versión, añadir fichajes de la semana en curso antes de que la pruebe el revisor.
+- Los casos 1 y 2 preguntan por «esta semana». Si la revisión se alarga o se vuelve a enviar otra versión, añadir fichajes y partes de la semana en curso antes de que la pruebe el revisor. No imputar en «Sample Project 1», para que el caso 3 empiece sin partes.
+- Fichajes a mano en la aplicación (Workday → día → ⊕): en el día de hoy, ⊕ ficha con la hora real y luego hay que cambiarla. Para guardar un cambio que no viene de ⊕, escribir algo en Comentarios y cerrar con la X, que pregunta si se confirman los cambios.
 
 ### Ámbitos OAuth
 
@@ -243,7 +247,7 @@ Pasos:
 3. **Upload new version** con ese zip y, en **Review details**, comprobar que siguen las credenciales y la URL del vídeo.
 4. **Submit for review** y, cuando se apruebe, publicar.
 
-Antes de enviar, comprobar en la empresa de prueba lo que necesita el caso 3, porque la descripción de `crear_partes_tiempo` cambió con el despliegue del 7-dic:
+Antes de enviar, comprobar en la empresa de prueba lo que necesita el caso 3, porque la descripción de `crear_partes_tiempo` cambió con el despliegue del 7-dic. Comprobado el 8-dic-2026: se cumplen los dos (ver «Datos de la empresa de prueba»).
 
 - **Equipo del proyecto.** ForTiming solo admite partes de quien está en el equipo del centro de coste. `chatgpt@fortiming.com` tiene que estar en el equipo de «Sample Project 1»; si no, el caso falla al grabar.
 - **Etiquetas.** Si la empresa usa etiquetas (`usarEtiquetas`), la etiqueta es obligatoria y el asistente la preguntará antes de enseñar el parte. Sigue cumpliendo el caso, pero conviene que la etiqueta exista y que el vídeo no contradiga lo que verán los revisores.
